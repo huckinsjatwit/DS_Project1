@@ -218,6 +218,7 @@ public final class BagIt
                 {
                 System.out.printf( "Bag %,d is full, moving it to the shopping cart%n",
                                    baggedIn.bagId ) ;
+                
 
                 // move the bag from the bagging area to the shopping cart
                 // no point continuing to check it

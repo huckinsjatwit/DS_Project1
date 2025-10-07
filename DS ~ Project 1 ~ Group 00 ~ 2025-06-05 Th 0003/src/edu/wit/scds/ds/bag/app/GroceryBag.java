@@ -265,7 +265,7 @@ public final class GroceryBag implements Comparable<GroceryBag>
         // rule 1: Breakable items can't go with heavy or very heavy items
         
         // DONE implement this
-        if (candidateItem.isBreakable && this.heavyItemCount > 0) {
+        if ((candidateItem.isBreakable && this.hasHeavyItems()) || (candidateItem.isHeavy && this.hasBreakableItems())) {
                 return false;
         }
         
@@ -274,7 +274,7 @@ public final class GroceryBag implements Comparable<GroceryBag>
         // rule 2: Non-Perishable items can't go with perishable items
         
         // DONE implement this
-        if (!candidateItem.isPerishable && this.perishableItemCount > 0) {
+        if ((!candidateItem.isPerishable && this.hasPerishableItems()) || (candidateItem.isPerishable && this.perishableItemCount==0 && !this.isEmpty())) {
             return false;
         }
         
@@ -282,7 +282,7 @@ public final class GroceryBag implements Comparable<GroceryBag>
         // rule 3: Rigid items can't go with soft items
         
         // DONE implement this
-        if (candidateItem.isRigid && this.softItemCount > 0) {
+        if ((candidateItem.isRigid && this.hasSoftItems()) || (candidateItem.isSoft && this.hasRigidItems())) {
             return false;
         }
         
@@ -290,14 +290,14 @@ public final class GroceryBag implements Comparable<GroceryBag>
         // rule 4: Hard items can't go with breakable items
         
         // DONE implement this
-        if (candidateItem.isHard && this.breakableItemCount > 0) {
+        if ((candidateItem.isHard && this.hasBreakableItems()) || (candidateItem.isBreakable && this.hasHardItems())) {
             return false;
         }
         
         // rule 5:Extra large items can't go with small items
         
         // DONE implement this
-        if (candidateItem.size.equals(ItemSize.EXTRA_LARGE) && this.smallItemCount > 0) {
+        if (candidateItem.size.equals(ItemSize.EXTRA_LARGE) && this.hasSmallItems()) {
             return false;
         }
 
