@@ -30,7 +30,7 @@
  */
 
 
-package edu.wit.scds.ds.bag.app;
+package edu.wit.scds.ds.bag.app ;
 
 import java.io.BufferedReader ;
 import java.io.FileNotFoundException ;
@@ -61,21 +61,22 @@ import java.util.Scanner ;
  *     <li>renamed class from {@code GroceryBagger} to {@code BagIt}
  *     </ul>
  * 
- * @author Ja'Maira Goodwyn                                 // TODO
+ * @author Ja'Maira Goodwyn // TODO
  * 
- * @version 3.1 2025-09-04 complete the implementation  // TODO
- * 
+ * @version 3.1 2025-09-04 complete the implementation // TODO
  */
 public final class BagIt
     {
-    
+
     /*
      * constructors
      */
     private BagIt()
         {
+
         // prevent instantiation
         }
+
 
     /**
      * bag all the grocery items on the conveyor belt and display the results
@@ -85,28 +86,25 @@ public final class BagIt
      */
     public static void main( final String[] args )
         {
-        
+
         // NOTE do not modify this method
-        
 
         // our groceries will be taken from the conveyor belt and placed in grocery bags in the
         // bagging area which are then moved to the shopping cart
-        
+
         List<GroceryBag> shoppingCart = null ;
 
         // Load the bag(s) from the 'conveyor belt' (list of groceries)
         System.out.printf( "Bagging items:%n%n" ) ;
-        
-        try ( Scanner conveyorBelt = new Scanner(
-                                         new BufferedReader(
-                                             new FileReader( "./data/conveyor-belt.data" ) ) ) ; )
+
+        try ( Scanner conveyorBelt = new Scanner( new BufferedReader( new FileReader( "./data/conveyor-belt.data" ) ) ) ; )
             {
             shoppingCart = bagItems( conveyorBelt ) ;
             }
         catch ( final FileNotFoundException e )
             {
             System.out.println( "Can't load groceries: " + e.getMessage() ) ;
-            
+
             // nothing to do but exit
             return ;
             }
@@ -132,10 +130,10 @@ public final class BagIt
         System.out.printf( "%n----------%n" ) ;
 
         System.out.printf( "%nDone.%n" ) ;
-            
+
         }   // end main()
-    
-    
+
+
     /**
      * bag all the items on the conveyor belt
      * 
@@ -144,7 +142,7 @@ public final class BagIt
      * 
      * @return the shopping cart containing the bagged grocery items
      */
-    private static List<GroceryBag> bagItems( final Scanner conveyorBelt ) 
+    private static List<GroceryBag> bagItems( final Scanner conveyorBelt )
         {
 
         final List<GroceryBag> baggingArea = new ArrayList<>() ;    // bags being filled
@@ -154,7 +152,7 @@ public final class BagIt
 
         // skip header line
         conveyorBelt.nextLine() ;
-        
+
         GroceryItem item ;   // the grocery item object
 
         while ( conveyorBelt.hasNextLine() )
@@ -164,61 +162,61 @@ public final class BagIt
 
             // get the next item description and convert it to an object
             item = new GroceryItem( conveyorBelt.nextLine() ) ;
-            
+
             itemCount++ ;
 
             // find a bag to put it in and do so
 
-            
             // TODO implement this - set baggedIn to reference the bag which accepted the item
             // TODO baggingArea is iterable so use an enhanced for/foreach loop
-            for (GroceryBag bag : baggingArea) {
-            if (bag.add( item )) {
-            baggedIn = bag;
-            break;
-            }
-            }
+            for ( GroceryBag bag : baggingArea )
+                {
 
+                if ( bag.add( item ) )
+                    {
+                    baggedIn = bag ;
+                    break ;
+                    }
 
-            
+                }
+
             if ( baggedIn == null )
                 {
                 // couldn't add the item to an already open bag so add it to a new one
                 final GroceryBag newBag = new GroceryBag() ;
                 System.out.printf( "Opened bag %,d%n", newBag.bagId ) ;
 
-                
+
                 // TODO implement this
 
                 // TODO if the baggingArea doesn't accept the bag, throw a BaggingException
-                
-                if(!baggingArea.add( newBag )) {
-                throw new BaggingException("Can't add a new bag to the bagging area. Please Try again");
-                }
-                
+
+                if ( !baggingArea.add( newBag ) )
+                    {
+                    throw new BaggingException( "Can't add a new bag to the bagging area. Please Try again" ) ;
+                    }
+
                 // TODO if the newBag doesn't accept the item, throw a BaggingException
-                if(!newBag.add( item )) {
-                throw new BaggingException("Can't add item to new bag. Please try again.");
-                }
-                baggedIn = newBag;
+                if ( !newBag.add( item ) )
+                    {
+                    throw new BaggingException( "Can't add item to new bag. Please try again." ) ;
+                    }
 
-
+                baggedIn = newBag ;
                 }
 
             // assertion: the grocery item was bagged in the grocery bag referenced by baggedIn
-            
-          
+
             System.out.printf( "  Added %s to bag %,d%n",
                                item.name,
                                baggedIn.bagId ) ;
 
-            
             // if the bag is now full, move it from the bagging area to the shopping cart
             if ( baggedIn.isFull() )
                 {
                 System.out.printf( "Bag %,d is full, moving it to the shopping cart%n",
                                    baggedIn.bagId ) ;
-                
+
 
                 // move the bag from the bagging area to the shopping cart
                 // no point continuing to check it
@@ -229,13 +227,11 @@ public final class BagIt
 
                 shoppingCart.add( baggedIn ) ;
                 }
-                
-               
 
             }   // end while()
-        
+
         // assertion: the conveyor belt is empty and all grocery items are in grocery bags
-        
+
         System.out.printf( "%nBagged %,d grocery items%n%n", itemCount ) ;
 
         // move the rest of the grocery bags from the bagging area into the shopping cart
@@ -244,23 +240,22 @@ public final class BagIt
         while ( bagIterator.hasNext() )
             {
             final GroceryBag aBag = bagIterator.next() ;
-            
+
             System.out.printf( "moving bag %,d from the bagging area to the shopping cart%n",
                                aBag.bagId ) ;
-            
+
             bagIterator.remove() ;
 
             shoppingCart.add( aBag ) ;
             }
-        
-        // assertion: the conveyor belt and bagging area are empty and all items have been bagged
 
+        // assertion: the conveyor belt and bagging area are empty and all items have been bagged
 
         return shoppingCart ;
 
         }   // end bagItems()
-    
-    
+
+
     /**
      * display the contents of a grocery bag
      * 
@@ -269,42 +264,41 @@ public final class BagIt
      */
     private static void displayABag( final GroceryBag aGroceryBag )
         {
-        
+
         // NOTE do not modify this method
-        
-        
+
         final List<String> bagDescription = new ArrayList<>() ;
-        
+
         if ( aGroceryBag.hasBreakableItems() )
             {
             bagDescription.add( "breakables" ) ;
             }
-        
+
         if ( aGroceryBag.hasHeavyItems() )
             {
             bagDescription.add( "heavy items" ) ;
             }
-        
+
         if ( aGroceryBag.hasLargeItems() )
             {
             bagDescription.add( "large items" ) ;
             }
-        
+
         if ( aGroceryBag.hasPerishableItems() )
             {
             bagDescription.add( "perishables" ) ;
             }
-        
+
         if ( aGroceryBag.hasRigidItems() )
             {
             bagDescription.add( "rigid items" ) ;
             }
-        
+
         if ( aGroceryBag.hasSoftItems() )
             {
             bagDescription.add( "soft items" ) ;
             }
-        
+
         if ( aGroceryBag.isFull() )
             {
             bagDescription.add( "is full" ) ;
@@ -313,7 +307,7 @@ public final class BagIt
             {
             bagDescription.add( "not full" ) ;
             }
-        
+
         System.out.printf( "Bag %,d contains %,d item%s (%s):%n",
                            aGroceryBag.bagId,
                            aGroceryBag.getItemCount(),
@@ -327,7 +321,7 @@ public final class BagIt
         GroceryItem previousItem = null ;  // initially no previous item - used to skip duplicates
 
         Arrays.sort( baggedItems ) ;
-        
+
         for ( final GroceryItem groceryItem : baggedItems )
             {
 
@@ -342,14 +336,13 @@ public final class BagIt
                                    aGroceryBag.getNumberOf( groceryItem ),
                                    groceryItem ) ;
                 }   // end if/else
-            
+
             previousItem = groceryItem ;   // remember this item so we can skip duplicates
-            
             }   // end for()
-        
+
         }   // end method displayABag()
- 
-    
+
+
     /**
      * display the contents of all grocery bags
      * 
@@ -358,43 +351,41 @@ public final class BagIt
      */
     private static void displayAllBags( final List<GroceryBag> shoppingCart )
         {
-        
+
         // NOTE do not modify this method
-        
-        
+
         // make sure we have a shopping cart
         if ( shoppingCart == null )
             {
             System.out.printf( "%nno shopping cart provided%n" ) ;
-            
+
             return ;
             }
-        
-        
+
         // assertion: we have a shopping cart (list of bags)
-        
+
         System.out.printf( "Loaded %,d bag%s:%n",
-                           shoppingCart.size(), 
+                           shoppingCart.size(),
                            ( shoppingCart.size() == 1
                                ? ""
                                : "s" ) ) ;
 
         // put the grocery bags in order by bag id for display
         Collections.sort( shoppingCart ) ;
-        
+
         int itemCount = 0 ;
 
         for ( final GroceryBag aGroceryBag : shoppingCart )
             {
             System.out.println() ;
-            
+
             itemCount += aGroceryBag.getItemCount() ;
 
             displayABag( aGroceryBag ) ;
             }   // end for()
-        
+
         System.out.printf( "%nBagged %,d grocery items%n", itemCount ) ;
-        
+
         }   // end displayAllBags()
 
     }   // end class BagIt

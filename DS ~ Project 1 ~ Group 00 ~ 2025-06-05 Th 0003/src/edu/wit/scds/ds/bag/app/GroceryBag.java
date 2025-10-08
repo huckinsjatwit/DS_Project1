@@ -75,17 +75,17 @@ import java.util.Objects ;
  *     <li>strip out pieces for students to implement
  *     </ul>
  * 
- * @author Jack Huckins                                    // DONE
+ * @author Jack Huckins // DONE
  * 
- * @version 4.1 2025-06-05 complete the implementation  // TODO
+ * @version 4.1 2025-06-05 complete the implementation // TODO
  * 
  * @since 1.0
  */
 public final class GroceryBag implements Comparable<GroceryBag>
     {
-    
+
     // NOTE do not add, remove, or modify the definition of the state variables
-    
+
 
     /*
      * symbolic constants
@@ -120,15 +120,15 @@ public final class GroceryBag implements Comparable<GroceryBag>
     private int breakableItemCount ;
     private int perishableItemCount ;
     private int rigidItemCount ;
-    
+
     // sizes
     private int smallItemCount ;
     private int largeItemCount ;
-    
+
     // weights
     private int lightItemCount ;
     private int heavyItemCount ;
-    
+
     // firmnesses
     private int softItemCount ;
     private int hardItemCount ;
@@ -146,9 +146,9 @@ public final class GroceryBag implements Comparable<GroceryBag>
      */
     public GroceryBag()
         {
-        
+
         // NOTE do not modify this method
-        
+
         this.integrityOk = false ;  // not usable yet
 
         this.bagId = ++bagCount ;   // set unique bag id
@@ -159,7 +159,7 @@ public final class GroceryBag implements Comparable<GroceryBag>
         initializeCounters() ;
 
         this.bag = new ArrayBag<>() ;
-        
+
         this.integrityOk = true ;   // now we're usable
 
         }   // end no-arg constructor
@@ -184,9 +184,9 @@ public final class GroceryBag implements Comparable<GroceryBag>
      */
     public boolean add( final GroceryItem newItem )
         {
-        
+
         // NOTE do not modify this method
-        
+
         checkIntegrity() ;
 
         if ( !canAddItem( newItem ) )
@@ -200,8 +200,8 @@ public final class GroceryBag implements Comparable<GroceryBag>
         if ( !this.bag.add( newItem ) )
             {
             throw new NotBaggableException( String.format( "failed to save the grocery item '%s' in bag %,d",
-                                            newItem,
-                                            this.bagId ) ) ;
+                                                           newItem,
+                                                           this.bagId ) ) ;
             }
 
         accountForAddedItem( newItem ) ;
@@ -261,47 +261,53 @@ public final class GroceryBag implements Comparable<GroceryBag>
         // there's at least one item in the bag so we have potential incompatibility
 
         // filter out incompatible items
-        
-        // rule 1: Breakable items can't go with heavy or very heavy items
-        
-        // DONE implement this
-        if ((candidateItem.isBreakable && this.hasHeavyItems()) || (candidateItem.isHeavy && this.hasBreakableItems())) {
-                return false;
-        }
-        
-        
-        
-        // rule 2: Non-Perishable items can't go with perishable items
-        
-        // DONE implement this
-        if ((!candidateItem.isPerishable && this.hasPerishableItems()) || (candidateItem.isPerishable && this.perishableItemCount==0 && !this.isEmpty())) {
-            return false;
-        }
-        
-        
-        // rule 3: Rigid items can't go with soft items
-        
-        // DONE implement this
-        if ((candidateItem.isRigid && this.hasSoftItems()) || (candidateItem.isSoft && this.hasRigidItems())) {
-            return false;
-        }
-        
-        
-        // rule 4: Hard items can't go with breakable items
-        
-        // DONE implement this
-        if ((candidateItem.isHard && this.hasBreakableItems()) || (candidateItem.isBreakable && this.hasHardItems())) {
-            return false;
-        }
-        
-        // rule 5:Extra large items can't go with small items
-        
-        // DONE implement this
-        if (candidateItem.size.equals(ItemSize.EXTRA_LARGE) && this.hasSmallItems()) {
-            return false;
-        }
 
-        
+        // rule 1: Breakable items can't go with heavy or very heavy items
+
+        // DONE implement this
+        if ( ( candidateItem.isBreakable && this.hasHeavyItems() ) ||
+             ( candidateItem.isHeavy && this.hasBreakableItems() ) )
+            {
+            return false ;
+            }
+
+        // rule 2: Non-Perishable items can't go with perishable items
+
+        // DONE implement this
+        if ( ( !candidateItem.isPerishable && this.hasPerishableItems() ) ||
+             ( candidateItem.isPerishable &&
+               ( this.perishableItemCount == 0 && !this.isEmpty() ) ) )
+            {
+            return false ;
+            }
+
+        // rule 3: Rigid items can't go with soft items
+
+        // DONE implement this
+        if ( ( candidateItem.isRigid && this.hasSoftItems() ) ||
+             ( candidateItem.isSoft && this.hasRigidItems() ) )
+            {
+            return false ;
+            }
+
+        // rule 4: Hard items can't go with breakable items
+
+        // DONE implement this
+        if ( ( candidateItem.isHard && this.hasBreakableItems() ) ||
+             ( candidateItem.isBreakable && this.hasHardItems() ) )
+            {
+            return false ;
+            }
+
+        // rule 5:Extra large items can't go with small items
+
+        // DONE implement this
+        if ( candidateItem.size.equals( ItemSize.EXTRA_LARGE ) &&
+             this.hasSmallItems() )
+            {
+            return false ;
+            }
+
         // NOTE do not modify the rest of this method
 
         // nothing else to check - passed all compatibility filters
@@ -320,9 +326,9 @@ public final class GroceryBag implements Comparable<GroceryBag>
      */
     public boolean canAddItem( final GroceryItem candidateItem )
         {
-        
+
         // NOTE do not modify this method
-        
+
         checkIntegrity() ;
 
         // hasCapacity() implicitly tests for full
@@ -334,11 +340,11 @@ public final class GroceryBag implements Comparable<GroceryBag>
     @Override
     public int compareTo( final GroceryBag otherBag )
         {
-        
+
         // NOTE do not modify this method
-        
+
         checkIntegrity() ;
-        
+
         // enables grocery bags to be sorted according to their ids
 
         if ( otherBag == null )
@@ -361,9 +367,9 @@ public final class GroceryBag implements Comparable<GroceryBag>
      */
     public boolean contains( final GroceryItem itemToFind )
         {
-        
+
         // NOTE do not modify this method
-        
+
         checkIntegrity() ;
 
         return this.bag.contains( itemToFind ) ;
@@ -374,12 +380,12 @@ public final class GroceryBag implements Comparable<GroceryBag>
     @Override
     public boolean equals( final Object otherObject )
         {
-        
+
         // NOTE do not modify this method
-        
+
         checkIntegrity() ;
-        
-        // an instance is always equal to itself 
+
+        // an instance is always equal to itself
         if ( this == otherObject )
             {
             return true ;
@@ -405,11 +411,11 @@ public final class GroceryBag implements Comparable<GroceryBag>
      */
     public int getItemCount()
         {
-        
+
         // NOTE do not modify this method
-        
+
         checkIntegrity() ;
-        
+
         return this.bag.getCurrentSize() ;
 
         }   // end getItemCount()
@@ -425,9 +431,9 @@ public final class GroceryBag implements Comparable<GroceryBag>
      */
     public int getNumberOf( final GroceryItem itemToFind )
         {
-        
+
         // NOTE do not modify this method
-        
+
         checkIntegrity() ;
 
         return this.bag.getFrequencyOf( itemToFind ) ;
@@ -448,9 +454,9 @@ public final class GroceryBag implements Comparable<GroceryBag>
     @Deprecated( since = "4.0", forRemoval = true )
     public int getRemainingItemsAvailable()
         {
-        
+
         // NOTE do not modify this method
-        
+
         throw new UnsupportedOperationException() ;
 
         }   // end getRemainingItemsAvailable()
@@ -465,15 +471,15 @@ public final class GroceryBag implements Comparable<GroceryBag>
      */
     public int getRemainingSpaceAvailable()
         {
-        
+
         // NOTE do not modify this method
-        
+
         checkIntegrity() ;
 
         return this.remainingSpaceAvailable ;
-        
+
         }   // end getRemainingSpaceAvailable()
-    
+
 
     /**
      * determine the remaining amount of weight available in this grocery bag
@@ -484,13 +490,13 @@ public final class GroceryBag implements Comparable<GroceryBag>
      */
     public int getRemainingWeightAvailable()
         {
-        
+
         // NOTE do not modify this method
-        
+
         checkIntegrity() ;
 
         return this.remainingWeightAvailable ;
-        
+
         }   // end getRemainingWeightAvailable()
 
 
@@ -501,11 +507,11 @@ public final class GroceryBag implements Comparable<GroceryBag>
      */
     public boolean hasBreakableItems()
         {
-        
+
         // NOTE do not modify this method
-        
+
         checkIntegrity() ;
-        
+
         return this.breakableItemCount > 0 ;
 
         }   // end hasBreakableItems()
@@ -518,9 +524,9 @@ public final class GroceryBag implements Comparable<GroceryBag>
      */
     public boolean hasHardItems()
         {
-        
+
         // NOTE do not modify this method
-        
+
         checkIntegrity() ;
 
         return this.hardItemCount > 0 ;
@@ -531,13 +537,13 @@ public final class GroceryBag implements Comparable<GroceryBag>
     @Override
     public int hashCode()
         {
-        
+
         // NOTE do not modify this method
-        
+
         checkIntegrity() ;
-        
+
         // enable grocery bags to be keys for hash tables, etc.
-        
+
         return Objects.hashCode( this.bagId ) ;
 
         }   // end hashCode()
@@ -550,11 +556,11 @@ public final class GroceryBag implements Comparable<GroceryBag>
      */
     public boolean hasHeavyItems()
         {
-        
+
         // NOTE do not modify this method
-        
+
         checkIntegrity() ;
-        
+
         return this.heavyItemCount > 0 ;
 
         }   // end hasHeavyItems()
@@ -567,11 +573,11 @@ public final class GroceryBag implements Comparable<GroceryBag>
      */
     public boolean hasLargeItems()
         {
-        
+
         // NOTE do not modify this method
-        
+
         checkIntegrity() ;
-        
+
         return this.largeItemCount > 0 ;
 
         }   // end hasLargeItems()
@@ -584,9 +590,9 @@ public final class GroceryBag implements Comparable<GroceryBag>
      */
     public boolean hasLightItems()
         {
-        
+
         // NOTE do not modify this method
-        
+
         checkIntegrity() ;
 
         return this.lightItemCount > 0 ;
@@ -601,11 +607,11 @@ public final class GroceryBag implements Comparable<GroceryBag>
      */
     public boolean hasPerishableItems()
         {
-        
+
         // NOTE do not modify this method
-        
+
         checkIntegrity() ;
-        
+
         return this.perishableItemCount > 0 ;
 
         }   // end hasPerishableItems()
@@ -618,11 +624,11 @@ public final class GroceryBag implements Comparable<GroceryBag>
      */
     public boolean hasRigidItems()
         {
-        
+
         // NOTE do not modify this method
-        
+
         checkIntegrity() ;
-        
+
         return this.rigidItemCount > 0 ;
 
         }   // end hasRigidItems()
@@ -635,9 +641,9 @@ public final class GroceryBag implements Comparable<GroceryBag>
      */
     public boolean hasSmallItems()
         {
-        
+
         // NOTE do not modify this method
-        
+
         checkIntegrity() ;
 
         return this.smallItemCount > 0 ;
@@ -652,11 +658,11 @@ public final class GroceryBag implements Comparable<GroceryBag>
      */
     public boolean hasSoftItems()
         {
-        
+
         // NOTE do not modify this method
-        
+
         checkIntegrity() ;
-        
+
         return this.softItemCount > 0 ;
 
         }   // end hasSoftItems()
@@ -669,11 +675,11 @@ public final class GroceryBag implements Comparable<GroceryBag>
      */
     public boolean isEmpty()
         {
-        
+
         // NOTE do not modify this method
-        
+
         checkIntegrity() ;
-        
+
         return this.bag.isEmpty() ;
 
         }   // end isEmpty()
@@ -689,10 +695,12 @@ public final class GroceryBag implements Comparable<GroceryBag>
         {
 
         checkIntegrity() ;
-        
+
         // DONE implement this - do all the work in a single return statement
-        if (this.remainingSpaceAvailable==0 || this.remainingWeightAvailable == 0) return true;
-        
+        if ( this.remainingSpaceAvailable == 0 ||
+             this.remainingWeightAvailable == 0 )
+            return true ;
+
         return false ;  // STUB value - delete this comment
 
         }   // end isFull()
@@ -705,9 +713,9 @@ public final class GroceryBag implements Comparable<GroceryBag>
      */
     public GroceryItem remove()
         {
-        
+
         // NOTE do not modify this method
-        
+
         checkIntegrity() ;
 
         final GroceryItem removedItem = this.bag.remove() ;
@@ -733,9 +741,9 @@ public final class GroceryBag implements Comparable<GroceryBag>
      */
     public boolean remove( final GroceryItem itemToRemove )
         {
-        
+
         // NOTE do not modify this method
-        
+
         checkIntegrity() ;
 
         // if we can remove the item, update the grocery bag's status
@@ -759,10 +767,9 @@ public final class GroceryBag implements Comparable<GroceryBag>
      */
     public GroceryItem[] removeAll()
         {
-        
+
         // NOTE do not modify this method
-        
-        
+
         checkIntegrity() ;
 
         final GroceryItem[] allItems = toArray() ;  // we'll return an array of the items
@@ -786,9 +793,9 @@ public final class GroceryBag implements Comparable<GroceryBag>
      */
     public GroceryItem[] toArray()
         {
-        
+
         // NOTE do not modify this method
-        
+
         checkIntegrity() ;
 
         // 2-step process avoids a ClassCastException from Object[] to GroceryItem[]
@@ -808,9 +815,9 @@ public final class GroceryBag implements Comparable<GroceryBag>
     @Override
     public String toString()
         {
-        
+
         // NOTE do not modify this method
-        
+
         checkIntegrity() ;
 
         final StringBuilder bagContents = new StringBuilder( toStringHeader() +
@@ -833,9 +840,9 @@ public final class GroceryBag implements Comparable<GroceryBag>
             else
                 {
                 bagContents.append( ( previousItem == null
-                                         ? ""
-                                         : ", " ) +
-                                    "(" + this.bag.getFrequencyOf( item ) + ") " + item ) ;
+                    ? ""
+                    : ", " ) + "(" + this.bag.getFrequencyOf( item ) + ") " +
+                                    item ) ;
                 }   // end if/else
 
             previousItem = item ;
@@ -855,9 +862,9 @@ public final class GroceryBag implements Comparable<GroceryBag>
      */
     public String toStringHeader()
         {
-        
+
         // NOTE do not modify this method
-        
+
         checkIntegrity() ;
 
         return String.format( """
@@ -877,13 +884,14 @@ public final class GroceryBag implements Comparable<GroceryBag>
                               %s full:""",
 
                               this.bagId,
-                              
-                              GROCERY_BAG_MAX_VOLUME - this.remainingSpaceAvailable,
+
+                              GROCERY_BAG_MAX_VOLUME -
+                                          this.remainingSpaceAvailable,
                               GROCERY_BAG_MAX_VOLUME,
-                              
+
                               GROCERY_BAG_MAX_WEIGHT - this.remainingWeightAvailable,
                               GROCERY_BAG_MAX_WEIGHT,
-                              
+
                               ( hasBreakableItems()
                                   ? "has"
                                   : "no" ),
@@ -945,45 +953,52 @@ public final class GroceryBag implements Comparable<GroceryBag>
      */
     private void accountForAddedItem( final GroceryItem newItem )
         {
-        
+
         // NOTE you must use either increment/decrement or composite operators as appropriate
-        
 
         // capacity fields
 
         // DONE adjust remaining space and weight counters
-        this.remainingSpaceAvailable -= newItem.size.sizeValue;
-        this.remainingWeightAvailable -= newItem.weight.weightValue;
-        
+        this.remainingSpaceAvailable -= newItem.size.sizeValue ;
+        this.remainingWeightAvailable -= newItem.weight.weightValue ;
+
 
         // compatibility fields
 
         // DONE adjust breakability, perishability, and rigidity counters
-        if (newItem.isBreakable) this.breakableItemCount++;
-        if (newItem.isPerishable) this.perishableItemCount++;
-        if (newItem.isRigid) this.rigidItemCount++;
+        if ( newItem.isBreakable )
+            this.breakableItemCount++ ;
+        if ( newItem.isPerishable )
+            this.perishableItemCount++ ;
+        if ( newItem.isRigid )
+            this.rigidItemCount++ ;
 
-        
+
         // sizes
 
         // DONE adjust small and large counters
-        if (newItem.isSmall) this.smallItemCount++;
-        if (newItem.isLarge) this.largeItemCount++;
+        if ( newItem.isSmall )
+            this.smallItemCount++ ;
+        if ( newItem.isLarge )
+            this.largeItemCount++ ;
 
-        
+
         // weights
 
         // DONE adjust light and heavy counters
-        if (newItem.isLight) this.lightItemCount++;
-        if (newItem.isHeavy) this.heavyItemCount++;
+        if ( newItem.isLight )
+            this.lightItemCount++ ;
+        if ( newItem.isHeavy )
+            this.heavyItemCount++ ;
 
-        
+
         // firmnesses
 
         // DONE adjust soft and hard counters
-        if (newItem.isSoft) this.softItemCount++;
-        if (newItem.isHard) this.hardItemCount++;
-
+        if ( newItem.isSoft )
+            this.softItemCount++ ;
+        if ( newItem.isHard )
+            this.hardItemCount++ ;
 
         }   // end accountForAddedItem()
 
@@ -996,46 +1011,53 @@ public final class GroceryBag implements Comparable<GroceryBag>
      */
     private void accountForRemovedItem( final GroceryItem removedItem )
         {
-        
-        // NOTE you must use either increment/decrement or composite operators as appropriate
-        
 
-     // capacity fields
+        // NOTE you must use either increment/decrement or composite operators as appropriate
+
+        // capacity fields
 
         // DONE adjust remaining space and weight counters
-        this.remainingSpaceAvailable += removedItem.size.sizeValue;
-        this.remainingWeightAvailable += removedItem.weight.weightValue;
-        
+        this.remainingSpaceAvailable += removedItem.size.sizeValue ;
+        this.remainingWeightAvailable += removedItem.weight.weightValue ;
+
 
         // compatibility fields
 
         // DONE adjust breakability, perishability, and rigidity counters
-        if (removedItem.isBreakable) this.breakableItemCount--;
-        if (removedItem.isPerishable) this.perishableItemCount--;
-        if (removedItem.isRigid) this.rigidItemCount--;
+        if ( removedItem.isBreakable )
+            this.breakableItemCount-- ;
+        if ( removedItem.isPerishable )
+            this.perishableItemCount-- ;
+        if ( removedItem.isRigid )
+            this.rigidItemCount-- ;
 
-        
+
         // sizes
 
         // DONE adjust small and large counters
-        if (removedItem.isSmall) this.smallItemCount--;
-        if (removedItem.isLarge) this.largeItemCount--;
+        if ( removedItem.isSmall )
+            this.smallItemCount-- ;
+        if ( removedItem.isLarge )
+            this.largeItemCount-- ;
 
-        
+
         // weights
 
         // DONE adjust light and heavy counters
-        if (removedItem.isLight) this.lightItemCount--;
-        if (removedItem.isHeavy) this.heavyItemCount--;
+        if ( removedItem.isLight )
+            this.lightItemCount-- ;
+        if ( removedItem.isHeavy )
+            this.heavyItemCount-- ;
 
-        
+
         // firmnesses
 
         // DONE adjust soft and hard counters
-        if (removedItem.isSoft) this.softItemCount--;
-        if (removedItem.isHard) this.hardItemCount--;
-        
-        
+        if ( removedItem.isSoft )
+            this.softItemCount-- ;
+        if ( removedItem.isHard )
+            this.hardItemCount-- ;
+
         }   // end accountForRemovedItem()
 
 
@@ -1047,9 +1069,9 @@ public final class GroceryBag implements Comparable<GroceryBag>
      */
     private void checkIntegrity() throws SecurityException
         {
-        
+
         // NOTE do not modify this method
-        
+
         if ( !this.integrityOk )
             {
             throw new SecurityException( "GroceryBag state is invalid" ) ;
@@ -1070,8 +1092,9 @@ public final class GroceryBag implements Comparable<GroceryBag>
         {
 
         // DONE implement this - do the test(s) in the return statement
-        if (candidateItem.weight.weightValue > this.remainingWeightAvailable 
-                                || candidateItem.size.sizeValue > this.remainingSpaceAvailable) return false;
+        if ( candidateItem.weight.weightValue > this.remainingWeightAvailable ||
+             candidateItem.size.sizeValue > this.remainingSpaceAvailable )
+            return false ;
 
         return true ;   // STUB value - delete this comment
 
@@ -1085,10 +1108,9 @@ public final class GroceryBag implements Comparable<GroceryBag>
      */
     private void initializeCounters()
         {
-        
+
         // NOTE do not modify this method
-        
-        
+
         // capacity fields
 
         // per specifications
@@ -1099,15 +1121,15 @@ public final class GroceryBag implements Comparable<GroceryBag>
         this.breakableItemCount = 0 ;
         this.perishableItemCount = 0 ;
         this.rigidItemCount = 0 ;
-        
+
         // sizes
         this.smallItemCount = 0 ;
         this.largeItemCount = 0 ;
-        
+
         // weights
         this.lightItemCount = 0 ;
         this.heavyItemCount = 0 ;
-        
+
         // firmnesses
         this.softItemCount = 0 ;
         this.hardItemCount = 0 ;
@@ -1123,14 +1145,15 @@ public final class GroceryBag implements Comparable<GroceryBag>
      */
     private static void validateLimits() throws InvalidSpecificationException
         {
-        
+
         // NOTE do not modify this method
-        
+
         // NOTE limit variable is needed to test the constants from GroceryBagLimits
         // - avoids an 'unused' compiler warning
         int limit ;
 
         limit = GROCERY_BAG_MAX_VOLUME ;
+
         if ( limit <= 0 )
             {
             throw new InvalidSpecificationException( String.format( "maximum total size/volume: %,d",
@@ -1138,6 +1161,7 @@ public final class GroceryBag implements Comparable<GroceryBag>
             }
 
         limit = GROCERY_BAG_MAX_WEIGHT ;
+
         if ( limit <= 0 )
             {
             throw new InvalidSpecificationException( String.format( "maximum total weight: %,d",
@@ -1160,15 +1184,17 @@ public final class GroceryBag implements Comparable<GroceryBag>
      */
     public static void main( final String[] args )
         {
-        
+
         // NOTE use this to test your implementation
-        
+
         final GroceryBag testBag = new GroceryBag() ;
         System.out.printf( "testBag contents: %s%n",
                            Arrays.toString( testBag.toArray() ) ) ;
         System.out.printf( "testBag: %s%n", testBag ) ;
-        System.out.printf( "testBag.equals(testBag): %b%n", testBag.equals( testBag ) ) ;
-        System.out.printf( "testBag.equals(null): %b%n", testBag.equals( null ) ) ;
+        System.out.printf( "testBag.equals(testBag): %b%n",
+                           testBag.equals( testBag ) ) ;
+        System.out.printf( "testBag.equals(null): %b%n",
+                           testBag.equals( null ) ) ;
 
         }	// end main()
 
